@@ -1,0 +1,38 @@
+meta {
+  name: Refresh Token
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/refresh
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "refreshToken": "{{refreshToken}}"
+  }
+}
+
+docs {
+  # Refresh Access Token
+
+  Use the refresh token to get a new access token when it expires.
+
+  Access tokens expire after 15 minutes.
+  Refresh tokens expire after 7 days.
+}
+
+script:post-response {
+  if (res.status === 200) {
+    const data = res.body.data || res.body;
+    bru.setEnvVar("token", data.accessToken);
+    if (data.refreshToken) {
+      bru.setEnvVar("refreshToken", data.refreshToken);
+      console.log("✅ New refresh token saved:", data.refreshToken.substring(0, 30) + "...");
+    }
+    console.log("✅ New access token saved:", data.accessToken.substring(0, 30) + "...");
+  }
+}

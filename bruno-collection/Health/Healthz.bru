@@ -1,0 +1,19 @@
+meta {
+  name: Healthz (Liveness)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/healthz
+  body: none
+  auth: none
+}
+
+docs {
+  # Liveness Probe
+
+  Simple health check for Kubernetes liveness probe.
+
+  Returns 200 OK if the application is running.
+}

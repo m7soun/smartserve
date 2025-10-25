@@ -1,0 +1,65 @@
+meta {
+  name: Multiple Filters Combined
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/orders?status=pending&dateFrom=2025-10-01&dateTo=2025-10-31&minPrice=20&maxPrice=100&q=pizza&sortBy=totalPrice&sortOrder=DESC&page=1&limit=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  status: pending
+  dateFrom: 2025-10-01
+  dateTo: 2025-10-31
+  minPrice: 20
+  maxPrice: 100
+  q: pizza
+  sortBy: totalPrice
+  sortOrder: DESC
+  page: 1
+  limit: 20
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  # Multiple Filters Combined
+
+  Combine multiple filters for precise order queries.
+
+  ## Applied Filters
+  - Status: pending
+  - Date Range: October 2025
+  - Price Range: $20-$100
+  - Search: contains "pizza"
+  - Sort: by price (highest first)
+
+  ## All Available Filters
+  - status: Order status (pending, confirmed, preparing, ready, delivered, cancelled)
+  - dateFrom: Start date (YYYY-MM-DD)
+  - dateTo: End date (YYYY-MM-DD)
+  - minPrice: Minimum price
+  - maxPrice: Maximum price
+  - q: Search term
+  - customerId: Filter by customer UUID
+  - agentId: Filter by agent UUID
+  - restaurantId: Filter by restaurant UUID
+  - sortBy: createdAt, updatedAt, totalPrice, orderNumber
+  - sortOrder: ASC or DESC
+  - page: Page number
+  - limit: Items per page
+
+  ## Use Cases
+  - Complex business reports
+  - Targeted order analysis
+  - Multi-criteria filtering
+  - Advanced search scenarios
+
+  ## Performance
+  All filters work together efficiently with proper database indexing
+}

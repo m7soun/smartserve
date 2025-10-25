@@ -1,0 +1,41 @@
+meta {
+  name: Filter by Status
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/orders?status=pending&page=1&limit=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  status: pending
+  page: 1
+  limit: 20
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  # Filter Orders by Status
+
+  Get orders with a specific status.
+
+  ## Valid Statuses
+  - pending
+  - confirmed
+  - preparing
+  - ready
+  - delivered
+  - cancelled
+
+  ## Use Cases
+  - Show pending orders to agents
+  - Display orders ready for delivery
+  - Track cancelled orders
+  - Monitor order pipeline
+}

@@ -1,0 +1,54 @@
+meta {
+  name: Cursor Pagination
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/orders?limit=20&sortBy=createdAt&sortOrder=DESC
+  body: none
+  auth: bearer
+}
+
+params:query {
+  limit: 20
+  sortBy: createdAt
+  sortOrder: DESC
+  ~cursor:
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  # Cursor-Based Pagination
+
+  Efficient pagination using cursor tokens instead of page numbers.
+
+  ## How it Works
+  1. First request: omit cursor parameter
+  2. Response includes `meta.nextCursor` if more data exists
+  3. Subsequent requests: use nextCursor value in cursor parameter
+
+  ## Query Parameters
+  - cursor: Base64-encoded pagination token (optional)
+  - limit: Items per page (default: 20, max: 100)
+  - sortBy: Field to sort by (createdAt, updatedAt, totalPrice, orderNumber)
+  - sortOrder: ASC or DESC (default: DESC)
+
+  ## Advantages
+  - Consistent results even when data changes
+  - Better performance for large datasets
+  - No missed or duplicate records
+  - Works with any sort field
+
+  ## Example Flow
+  ```
+  Request 1: ?limit=20&sortBy=createdAt&sortOrder=DESC
+  Response 1: { meta: { nextCursor: "MjAyNS0xMC0yNVQxODowMDowMC4wMDBafGFiYzEyMw==" } }
+
+  Request 2: ?limit=20&cursor=MjAyNS0xMC0yNVQxODowMDowMC4wMDBafGFiYzEyMw==
+  Response 2: { meta: { nextCursor: "..." } }
+  ```
+}

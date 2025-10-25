@@ -1,0 +1,43 @@
+meta {
+  name: Filter by Date Range
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/orders?dateFrom=2024-01-01&dateTo=2025-12-31&page=1&limit=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  dateFrom: 2024-01-01
+  dateTo: 2025-12-31
+  page: 1
+  limit: 20
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  # Filter Orders by Date Range
+
+  Get orders created within a specific date range.
+
+  ## Query Parameters
+  - dateFrom: Start date (ISO 8601 or YYYY-MM-DD)
+  - dateTo: End date (ISO 8601 or YYYY-MM-DD)
+
+  ## Examples
+  ```
+  Today: dateFrom=2025-10-25&dateTo=2025-10-25
+  This week: dateFrom=2025-10-20&dateTo=2025-10-26
+  This month: dateFrom=2025-10-01&dateTo=2025-10-31
+  Last 90 days: dateFrom=2025-07-27&dateTo=2025-10-25
+  ```
+
+  ## Performance
+  Uses indexed `created_at` field for fast queries
+}

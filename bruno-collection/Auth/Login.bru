@@ -1,0 +1,41 @@
+meta {
+  name: Login
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "demo@example.com",
+    "password": "SecurePass123"
+  }
+}
+
+docs {
+  # Login
+
+  Authenticate with email and password to get JWT tokens.
+
+  ## Returns
+  - accessToken (expires in 15 minutes)
+  - refreshToken (expires in 7 days)
+  - user object
+}
+
+script:post-response {
+  if (res.status === 200) {
+    const data = res.body.data || res.body;
+    bru.setEnvVar("token", data.accessToken);
+    bru.setEnvVar("refreshToken", data.refreshToken);
+    bru.setEnvVar("userId", data.user.id);
+    console.log("✅ Access token saved:", data.accessToken.substring(0, 30) + "...");
+    console.log("✅ Refresh token saved:", data.refreshToken.substring(0, 30) + "...");
+    console.log("✅ User ID saved:", data.user.id);
+  }
+}

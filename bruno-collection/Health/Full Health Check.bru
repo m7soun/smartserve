@@ -1,0 +1,23 @@
+meta {
+  name: Full Health Check
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+docs {
+  # Full Health Check
+
+  Comprehensive health check including:
+  - Database connectivity
+  - Memory usage
+  - Disk space
+  - RSS memory
+
+  Returns detailed status of all components.
+}

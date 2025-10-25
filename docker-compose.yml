@@ -1,0 +1,95 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartserve-postgres
+    environment:
+      POSTGRES_DB: smartserve_db
+      POSTGRES_USER: smartserve
+      POSTGRES_PASSWORD: smartserve_secure_pass_2024
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartserve -d smartserve_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - smartserve-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: smartserve-redis
+    command: redis-server --appendonly yes --maxmemory 2gb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - smartserve-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: smartserve-app
+    env_file:
+      - .env.production
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - smartserve-network
+    restart: unless-stopped
+    volumes:
+      - ./logs:/app/logs
+    profiles:
+      - production
+
+  app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: smartserve-app-dev
+    env_file:
+      - .env.development
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+      - "9229:9229"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - smartserve-network
+    volumes:
+      - ./src:/app/src
+      - ./test:/app/test
+      - ./logs:/app/logs
+      - /app/node_modules
+    command: npm run start:debug
+
+networks:
+  smartserve-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local

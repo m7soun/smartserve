@@ -1,0 +1,49 @@
+meta {
+  name: Get All Orders
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/orders?page=1&limit=20&sortBy=createdAt&sortOrder=DESC
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  limit: 20
+  sortBy: createdAt
+  sortOrder: DESC
+  ~status: pending
+  ~dateFrom: 2024-01-01
+  ~dateTo: 2025-12-31
+  ~q: pizza
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  # Get All Orders (Paginated)
+
+  Retrieve orders with pagination and filtering.
+
+  ## Query Parameters
+  - page: Page number (default: 1)
+  - limit: Items per page (default: 20, max: 100)
+  - sortBy: Field to sort by (default: createdAt)
+  - sortOrder: ASC or DESC (default: DESC)
+  - status: Filter by order status
+  - dateFrom: Start date (YYYY-MM-DD)
+  - dateTo: End date (YYYY-MM-DD)
+  - q: Text search in order number, items, notes
+
+  ## Response
+  - data: Array of orders
+  - meta: Pagination metadata (total, page, totalPages, etc.)
+
+  ## Performance
+  Response time should be < 300ms even with 100k+ orders
+}

@@ -1,0 +1,52 @@
+meta {
+  name: Sort by Price
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/orders?sortBy=totalPrice&sortOrder=DESC&page=1&limit=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  sortBy: totalPrice
+  sortOrder: DESC
+  page: 1
+  limit: 20
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  # Sort Orders by Price
+
+  Retrieve orders sorted by total price.
+
+  ## Query Parameters
+  - sortBy: totalPrice
+  - sortOrder: DESC (highest first) or ASC (lowest first)
+
+  ## Sort Fields Available
+  - createdAt: Order creation date (default)
+  - updatedAt: Last modification date
+  - totalPrice: Order total amount
+  - orderNumber: Order number (alphanumeric)
+
+  ## Use Cases
+  - Find highest value orders
+  - Identify small orders for bundling
+  - Revenue analysis
+  - Order value distribution
+
+  ## Examples
+  ```
+  Highest prices first: sortBy=totalPrice&sortOrder=DESC
+  Lowest prices first: sortBy=totalPrice&sortOrder=ASC
+  Newest first: sortBy=createdAt&sortOrder=DESC
+  Oldest first: sortBy=createdAt&sortOrder=ASC
+  ```
+}

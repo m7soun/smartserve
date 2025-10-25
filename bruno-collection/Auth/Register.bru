@@ -1,0 +1,44 @@
+meta {
+  name: Register User
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "demo@example.com",
+    "password": "SecurePass123",
+    "role": "customer"
+  }
+}
+
+docs {
+  # Register New User
+
+  Creates a new user account and returns JWT tokens.
+
+  ## Roles
+  - `customer` - Regular customer (default)
+  - `agent` - Support agent
+
+  ## Response
+  Returns user object with `accessToken` and `refreshToken`
+}
+
+script:post-response {
+  if (res.status === 200 || res.status === 201) {
+    const data = res.body.data || res.body;
+    bru.setEnvVar("token", data.accessToken);
+    bru.setEnvVar("refreshToken", data.refreshToken);
+    bru.setEnvVar("userId", data.user.id);
+    console.log("✅ Access token saved:", data.accessToken.substring(0, 30) + "...");
+    console.log("✅ Refresh token saved:", data.refreshToken.substring(0, 30) + "...");
+    console.log("✅ User ID saved:", data.user.id);
+  }
+}

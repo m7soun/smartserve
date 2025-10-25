@@ -1,0 +1,19 @@
+meta {
+  name: Get Users
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/auth/users
+  body: none
+  auth: none
+}
+
+docs {
+  # Get All Users
+
+  Returns a list of all users in the system (customers and agents).
+
+  No authentication required.
+}

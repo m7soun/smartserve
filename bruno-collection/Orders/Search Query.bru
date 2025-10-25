@@ -1,0 +1,46 @@
+meta {
+  name: Search Query
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/orders?q=pizza&page=1&limit=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  q: pizza
+  page: 1
+  limit: 20
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  # Search Orders
+
+  Search for orders by keyword in order number, items, notes, or customer phone.
+
+  ## Query Parameter
+  - q: Search term (case-insensitive)
+
+  ## Searchable Fields
+  - Order Number (e.g., ORD-12345)
+  - Customer Phone
+  - Order Notes
+  - Items (JSON field content)
+
+  ## Examples
+  ```
+  Search for pizza orders: ?q=pizza
+  Find by order number: ?q=ORD-12345
+  Search by phone: ?q=555-0123
+  ```
+
+  ## Performance
+  Uses PostgreSQL ILIKE for case-insensitive partial matching
+}

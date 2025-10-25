@@ -1,0 +1,20 @@
+meta {
+  name: Readyz (Readiness)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/readyz
+  body: none
+  auth: none
+}
+
+docs {
+  # Readiness Probe
+
+  Health check for Kubernetes readiness probe.
+
+  Checks database connectivity.
+  Returns 200 OK if the application is ready to accept traffic.
+}

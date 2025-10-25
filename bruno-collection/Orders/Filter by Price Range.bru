@@ -1,0 +1,46 @@
+meta {
+  name: Filter by Price Range
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/orders?minPrice=10&maxPrice=50&page=1&limit=20
+  body: none
+  auth: bearer
+}
+
+params:query {
+  minPrice: 10
+  maxPrice: 50
+  page: 1
+  limit: 20
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  # Filter Orders by Price Range
+
+  Get orders within a specific price range.
+
+  ## Query Parameters
+  - minPrice: Minimum total price (inclusive)
+  - maxPrice: Maximum total price (inclusive)
+
+  ## Examples
+  ```
+  Small orders: minPrice=0&maxPrice=20
+  Medium orders: minPrice=20&maxPrice=50
+  Large orders: minPrice=50&maxPrice=100
+  Premium orders: minPrice=100
+  ```
+
+  ## Use Cases
+  - Analyze order value distribution
+  - Filter high-value orders
+  - Track budget constraints
+  - Revenue analysis by price tier
+}
